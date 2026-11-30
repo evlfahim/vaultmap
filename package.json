@@ -6,12 +6,13 @@
   "main": "dist/core/index.js",
   "types": "dist/core/index.d.ts",
   "scripts": {
-    "build": "tsc && cp -r src/server/static dist/server/static",
+    "build": "tsc && cp -r src/server/static dist/server/static && chmod +x dist/cli/cli.js",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
     "bundle": "esbuild src/core/index.ts --bundle --format=esm --outfile=dist/vaultmap-core.js",
-    "web": "npm run build && node dist/server/server.js"
+    "web": "npm run build && node dist/server/server.js",
+    "cli": "node dist/cli/cli.js"
   },
   "keywords": [
     "obsidian",
@@ -25,5 +26,8 @@
     "esbuild": "^0.27.0",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
+  },
+  "bin": {
+    "vaultmap": "dist/cli/cli.js"
   }
 }
