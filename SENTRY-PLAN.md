@@ -31,7 +31,7 @@ Core logic lives in a framework-free TypeScript package (vaultmap-core) with no 
 - [x] 3. Add graph builder: inbound/outbound counts, orphan detection, dead-link detection (test with fixture)
 - [x] 4. Add clustering: group notes by folder/tag with simple label-propagation or connected-components (test with fixture)
 - [x] 5. Add staleness: flag notes not modified past threshold and links pointing to missing notes (test with fixture)
-- [ ] 6. Add tidy suggestions engine: ranked one-click actions (link orphan to hub, fix dead link, archive stale) (test with fixture)
+- [x] 6. Add tidy suggestions engine: ranked one-click actions (link orphan to hub, fix dead link, archive stale) (test with fixture)
 - [ ] 7. Add report generator: JSON + Markdown export of clusters, orphans, stale, suggestions (test with fixture)
 - [ ] 8. Build local web UI: serve core results, render cluster map and action list, one-click apply actions via local server (test with fixture vault)
 - [ ] 9. Add CLI: vaultmap scan <vault> prints report and suggestions (test with fixture)
