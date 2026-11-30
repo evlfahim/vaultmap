@@ -7,3 +7,5 @@ export interface VaultMapCore {
 export function createCore(): VaultMapCore {
   return { version: VAULTMAP_VERSION };
 }
+
+export * from "./scanner.js";
