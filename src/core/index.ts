@@ -1,0 +1,9 @@
+export const VAULTMAP_VERSION = "0.1.0";
+
+export interface VaultMapCore {
+  version: string;
+}
+
+export function createCore(): VaultMapCore {
+  return { version: VAULTMAP_VERSION };
+}

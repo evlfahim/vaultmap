@@ -26,7 +26,7 @@ TypeScript + Node (core library, vitest tests) + plain web UI served by a tiny l
 Core logic lives in a framework-free TypeScript package (vaultmap-core) with no Obsidian imports; the Obsidian plugin is a thin wrapper that calls the same core and renders a sidebar/ribbon view, so the web UI and plugin share one engine
 
 ## Steps
-- [ ] 1. Scaffold project: npm init, install typescript, vitest, esbuild; add tsconfig and a src/core folder
+- [x] 1. Scaffold project: npm init, install typescript, vitest, esbuild; add tsconfig and a src/core folder
 - [ ] 2. Write core scanner: read vault folder, parse wikilinks/markdown links/embeds, produce notes and edges (test with fixture vault)
 - [ ] 3. Add graph builder: inbound/outbound counts, orphan detection, dead-link detection (test with fixture)
 - [ ] 4. Add clustering: group notes by folder/tag with simple label-propagation or connected-components (test with fixture)

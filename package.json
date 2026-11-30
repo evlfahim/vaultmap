@@ -1,0 +1,23 @@
+{
+  "name": "vaultmap",
+  "version": "0.1.0",
+  "description": "Local-first vault map: clusters notes, surfaces orphans and stale links, one-click tidy actions",
+  "type": "module",
+  "main": "dist/core/index.js",
+  "types": "dist/core/index.d.ts",
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "typecheck": "tsc --noEmit",
+    "bundle": "esbuild src/core/index.ts --bundle --format=esm --outfile=dist/vaultmap-core.js"
+  },
+  "keywords": ["obsidian", "vault", "graph", "notes"],
+  "license": "MIT",
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "esbuild": "^0.27.0",
+    "typescript": "^5.9.0",
+    "vitest": "^3.2.0"
+  }
+}
