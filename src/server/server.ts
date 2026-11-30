@@ -3,9 +3,8 @@ import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyzeVault } from "../core/analyze.js";
-import { applySuggestion } from "../core/apply.js";
+import { applySuggestion, validateSuggestion } from "../core/apply.js";
 import { VaultMapError } from "../core/errors.js";
-import type { Suggestion } from "../core/tidy.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const STATIC_DIR = path.join(__dirname, "static");
@@ -66,8 +65,12 @@ export function createServer(): http.Server {
       }
       if (url.pathname === "/api/apply" && req.method === "POST") {
         const body = JSON.parse(await readBody(req));
-        if (!body.vaultPath || !body.suggestion) return sendJson(res, 400, { error: "vaultPath and suggestion required" });
-        const result = await applySuggestion(body.vaultPath, body.suggestion as Suggestion);
+        if (typeof body !== "object" || body === null || Array.isArray(body)) return sendJson(res, 400, { error: "body must be an object" });
+        if (typeof body.vaultPath !== "string" || !body.vaultPath) return sendJson(res, 400, { error: "vaultPath must be a non-empty string" });
+        if (!("suggestion" in body)) return sendJson(res, 400, { error: "suggestion is required" });
+        const v = validateSuggestion(body.suggestion);
+        if (!v.ok) return sendJson(res, 400, { error: `Invalid suggestion: ${v.error}` });
+        const result = await applySuggestion(body.vaultPath, v.suggestion!);
         return sendJson(res, result.ok ? 200 : 400, result);
       }
       if (url.pathname === "/api/health") return sendJson(res, 200, { ok: true });

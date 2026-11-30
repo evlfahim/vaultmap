@@ -60,3 +60,17 @@ describe("applySuggestion", () => {
     expect(archived).toContain("Ancient");
   });
 });
+
+describe("validateSuggestion", () => {
+  it("rejects malformed bodies", async () => {
+    const { validateSuggestion } = await import("../src/core/apply.js");
+    expect(validateSuggestion(null).ok).toBe(false);
+    expect(validateSuggestion({}).ok).toBe(false);
+    expect(validateSuggestion({ action: null }).ok).toBe(false);
+    expect(validateSuggestion({ action: { type: "link-orphan" } }).ok).toBe(false);
+    expect(validateSuggestion({ action: { type: "bogus" } }).ok).toBe(false);
+    expect(validateSuggestion({ action: { type: "link-orphan", orphanId: "a.md", hubId: "b.md" } }).ok).toBe(true);
+    expect(validateSuggestion({ action: { type: "create-missing-note", target: "t", from: "f" } }).ok).toBe(true);
+    expect(validateSuggestion({ action: { type: "archive-stale", noteId: "n.md" } }).ok).toBe(true);
+  });
+});

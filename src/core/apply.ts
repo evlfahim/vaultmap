@@ -51,3 +51,35 @@ export async function applySuggestion(vaultPath: string, suggestion: Suggestion)
     return { ok: false, message: err instanceof Error ? err.message : String(err) };
   }
 }
+
+export interface SuggestionValidation {
+  ok: boolean;
+  error?: string;
+  suggestion?: Suggestion;
+}
+
+/** Validate the shape of a suggestion sent to /api/apply. */
+export function validateSuggestion(body: unknown): SuggestionValidation {
+  if (typeof body !== "object" || body === null || Array.isArray(body)) {
+    return { ok: false, error: "suggestion must be an object" };
+  }
+  const s = body as Record<string, unknown>;
+  const action = s.action;
+  if (typeof action !== "object" || action === null || Array.isArray(action)) {
+    return { ok: false, error: "suggestion.action is required and must be an object" };
+  }
+  const a = action as Record<string, unknown>;
+  const type = a.type;
+  if (type === "link-orphan") {
+    if (typeof a.orphanId !== "string" || !a.orphanId) return { ok: false, error: "action.orphanId must be a non-empty string" };
+    if (typeof a.hubId !== "string" || !a.hubId) return { ok: false, error: "action.hubId must be a non-empty string" };
+  } else if (type === "create-missing-note") {
+    if (typeof a.target !== "string" || !a.target) return { ok: false, error: "action.target must be a non-empty string" };
+    if (typeof a.from !== "string" || !a.from) return { ok: false, error: "action.from must be a non-empty string" };
+  } else if (type === "archive-stale") {
+    if (typeof a.noteId !== "string" || !a.noteId) return { ok: false, error: "action.noteId must be a non-empty string" };
+  } else {
+    return { ok: false, error: `unknown action type: ${String(type)}` };
+  }
+  return { ok: true, suggestion: s as unknown as Suggestion };
+}
