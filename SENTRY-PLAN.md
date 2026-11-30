@@ -36,5 +36,5 @@ Core logic lives in a framework-free TypeScript package (vaultmap-core) with no 
 - [x] 8. Build local web UI: serve core results, render cluster map and action list, one-click apply actions via local server (test with fixture vault)
 - [x] 9. Add CLI: vaultmap scan <vault> prints report and suggestions (test with fixture)
 - [x] 10. Write Obsidian plugin wrapper: package vaultmap-core, add manifest.json and main.ts that calls core and renders sidebar (test with fixture vault)
-- [ ] 11. Add end-to-end test: fixture vault -> scan -> report -> suggestions, assert counts
+- [x] 11. Add end-to-end test: fixture vault -> scan -> report -> suggestions, assert counts
 - [ ] 12. Write README: how to run web UI, CLI, and how to build/install the Obsidian plugin
