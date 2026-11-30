@@ -8,6 +8,7 @@ export function createCore(): VaultMapCore {
   return { version: VAULTMAP_VERSION };
 }
 
+export * from "./errors.js";
 export * from "./scanner.js";
 export * from "./graph.js";
 export * from "./cluster.js";

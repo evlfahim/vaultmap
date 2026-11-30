@@ -4,6 +4,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { analyzeVault } from "../core/analyze.js";
 import { applySuggestion } from "../core/apply.js";
+import { VaultMapError } from "../core/errors.js";
 import type { Suggestion } from "../core/tidy.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -32,6 +33,15 @@ function readBody(req: http.IncomingMessage): Promise<string> {
   });
 }
 
+function statusFor(err: unknown): number {
+  if (err instanceof VaultMapError) {
+    if (err.code === "VAULT_NOT_FOUND") return 404;
+    if (err.code === "VAULT_NOT_DIR") return 400;
+    if (err.code === "BAD_THRESHOLD") return 400;
+  }
+  return 500;
+}
+
 export function createServer(): http.Server {
   return http.createServer(async (req, res) => {
     try {
@@ -40,9 +50,11 @@ export function createServer(): http.Server {
         const vault = url.searchParams.get("vault");
         if (!vault) return sendJson(res, 400, { error: "missing vault query param" });
         const thresholdDays = url.searchParams.get("thresholdDays");
-        const analysis = await analyzeVault(vault, {
-          thresholdDays: thresholdDays ? Number(thresholdDays) : undefined,
-        });
+        const parsed = thresholdDays === null ? undefined : Number(thresholdDays);
+        if (parsed !== undefined && (!Number.isFinite(parsed) || parsed < 0)) {
+          return sendJson(res, 400, { error: "thresholdDays must be a non-negative number" });
+        }
+        const analysis = await analyzeVault(vault, { thresholdDays: parsed });
         return sendJson(res, 200, {
           report: analysis.report,
           clusters: analysis.clusters,
@@ -68,7 +80,13 @@ export function createServer(): http.Server {
       res.writeHead(200, { "Content-Type": MIME[path.extname(file)] ?? "application/octet-stream" });
       res.end(data);
     } catch (err) {
-      sendJson(res, 500, { error: err instanceof Error ? err.message : String(err) });
+      if (err instanceof SyntaxError) return sendJson(res, 400, { error: "invalid JSON body" });
+      const status = statusFor(err);
+      const msg = err instanceof Error ? err.message : String(err);
+      if (status === 500 && err instanceof Error && "code" in err && (err as NodeJS.ErrnoException).code === "ENOENT") {
+        return sendJson(res, 404, { error: `Not found: ${msg}` });
+      }
+      return sendJson(res, status, { error: msg });
     }
   });
 }
@@ -76,7 +94,16 @@ export function createServer(): http.Server {
 // run directly
 if (process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1])) {
   const port = Number(process.env.PORT ?? 4173);
-  createServer().listen(port, () => {
+  const server = createServer();
+  server.on("error", (err: NodeJS.ErrnoException) => {
+    if (err.code === "EADDRINUSE") {
+      console.error(`Error: port ${port} is already in use. Set PORT to a free port (e.g. PORT=4174 npm run web).`);
+      process.exit(1);
+    }
+    console.error(`Error: ${err.message}`);
+    process.exit(1);
+  });
+  server.listen(port, () => {
     console.log(`VaultMap UI on http://localhost:${port}`);
   });
 }

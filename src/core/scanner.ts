@@ -1,5 +1,6 @@
 import { readdir, readFile, stat } from "node:fs/promises";
 import path from "node:path";
+import { VaultMapError } from "./errors.js";
 
 export interface LinkRef {
   raw: string;
@@ -95,6 +96,13 @@ function titleFromBody(body: string, fallback: string): string {
 
 export async function scanVault(vaultPath: string): Promise<ScanResult> {
   const absVault = path.resolve(vaultPath);
+  let st;
+  try {
+    st = await stat(absVault);
+  } catch {
+    throw new VaultMapError("VAULT_NOT_FOUND", `Vault not found: ${vaultPath}`);
+  }
+  if (!st.isDirectory()) throw new VaultMapError("VAULT_NOT_DIR", `Vault is not a directory: ${vaultPath}`);
   const files = await listMarkdownFiles(absVault);
   const notes: Note[] = [];
   for (const file of files) {

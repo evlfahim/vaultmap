@@ -76,7 +76,8 @@ export async function run(argv: string[]): Promise<number> {
     }
     return 0;
   } catch (e) {
-    console.error(`Error: ${(e as Error).message}`);
+    const msg = e instanceof Error ? e.message : String(e);
+    console.error(`Error: ${msg}`);
     return 1;
   }
 }

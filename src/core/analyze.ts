@@ -1,4 +1,5 @@
 import { scanVault, type ScanResult } from "./scanner.js";
+import { VaultMapError } from "./errors.js";
 import { buildGraph, type GraphResult } from "./graph.js";
 import { clusterNotes, type Cluster } from "./cluster.js";
 import { computeStaleness, type StalenessResult } from "./staleness.js";
@@ -21,6 +22,9 @@ export interface AnalyzeOptions {
 
 /** Run the full VaultMap pipeline over a vault folder. */
 export async function analyzeVault(vaultPath: string, opts: AnalyzeOptions = {}): Promise<Analysis> {
+  if (opts.thresholdDays !== undefined && (!Number.isFinite(opts.thresholdDays) || opts.thresholdDays < 0)) {
+    throw new VaultMapError("BAD_THRESHOLD", `Invalid thresholdDays: ${opts.thresholdDays}`);
+  }
   const scan = await scanVault(vaultPath);
   const graph = buildGraph(scan);
   const clusters = clusterNotes(scan);
