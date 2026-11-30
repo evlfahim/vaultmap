@@ -58,16 +58,18 @@ export function clusterNotes(scan: ScanResult): Cluster[] {
     for (const [f, c] of folderCount) {
       if (c > bestCount || (c === bestCount && f < best)) { best = f; bestCount = c; }
     }
-    const label = best;
-    return { id: label, label, noteIds: comp, size: comp.length };
+    return { id: best, label: best, noteIds: comp, size: comp.length };
   });
 
-  // dedupe cluster ids (two components in same folder) by suffixing
-  const seenIds = new Map<string, number>();
+  // make labels (and ids) unique per component: same-folder clusters get a #N suffix
+  const seenLabels = new Map<string, number>();
   for (const c of clusters) {
-    const n = seenIds.get(c.id) ?? 0;
-    seenIds.set(c.id, n + 1);
-    if (n > 0) c.id = `${c.id}#${n + 1}`;
+    const n = seenLabels.get(c.label) ?? 0;
+    seenLabels.set(c.label, n + 1);
+    if (n > 0) {
+      c.label = `${c.label}#${n + 1}`;
+      c.id = c.label;
+    }
   }
 
   clusters.sort((a, b) => b.size - a.size || a.label.localeCompare(b.label));

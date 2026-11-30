@@ -24,3 +24,13 @@ describe("clusterNotes", () => {
     expect(main.label).toBe("root");
   });
 });
+
+describe("cluster label uniqueness", () => {
+  it("gives unique labels to same-folder components", async () => {
+    const clusters = clusterNotes(await scanVault(vault));
+    const labels = clusters.map(c => c.label);
+    expect(new Set(labels).size).toBe(labels.length);
+    const ids = clusters.map(c => c.id);
+    expect(new Set(ids).size).toBe(ids.length);
+  });
+});

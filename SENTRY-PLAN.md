@@ -41,4 +41,4 @@ Core logic lives in a framework-free TypeScript package (vaultmap-core) with no 
 - [x] 13. Fix `npm run bundle` by adding --platform=node (and node builtins) to the esbuild invocation
 - [x] 14. Add friendly error handling: clean message + exit code for CLI on missing vault, 400/404 with friendly body for /api/report, and a graceful EADDRINUSE message on listen
 - [x] 15. Validate the /api/apply suggestion body and return a clear 400 for malformed actions
-- [ ] 16. Make cluster labels unique per component (e.g. folder + index/id) so same-folder clusters are distinguishable
+- [x] 16. Make cluster labels unique per component (e.g. folder + index/id) so same-folder clusters are distinguishable
