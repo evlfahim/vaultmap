@@ -1,0 +1,9 @@
+{
+  "id": "vaultmap",
+  "name": "VaultMap",
+  "version": "0.1.0",
+  "minAppVersion": "1.5.0",
+  "description": "Local-first vault map: clusters notes, surfaces orphans and stale links, one-click tidy actions",
+  "author": "VaultMap",
+  "isDesktopOnly": false
+}

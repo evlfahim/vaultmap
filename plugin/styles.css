@@ -1,0 +1,6 @@
+.vaultmap-view h2 { font-size: 1.1em; margin: 0 0 8px; }
+.vaultmap-view h3 { font-size: 0.85em; text-transform: uppercase; letter-spacing: 0.05em; opacity: 0.7; margin: 14px 0 4px; }
+.vaultmap-summary { padding-left: 18px; margin: 0; }
+.vaultmap-suggestion { padding: 6px 8px; border-left: 3px solid var(--interactive-accent); margin: 4px 0; background: var(--background-secondary); border-radius: 4px; }
+.vaultmap-detail { font-size: 0.8em; opacity: 0.75; margin-top: 2px; }
+.vaultmap-item { font-size: 0.85em; padding: 2px 0; }

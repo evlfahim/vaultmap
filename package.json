@@ -12,7 +12,8 @@
     "typecheck": "tsc --noEmit",
     "bundle": "esbuild src/core/index.ts --bundle --format=esm --outfile=dist/vaultmap-core.js",
     "web": "npm run build && node dist/server/server.js",
-    "cli": "node dist/cli/cli.js"
+    "cli": "node dist/cli/cli.js",
+    "plugin:build": "esbuild plugin/main.ts --bundle --platform=node --format=cjs --external:obsidian --outfile=plugin/main.js && mkdir -p dist/plugin && cp plugin/manifest.json plugin/styles.css plugin/main.js dist/plugin/"
   },
   "keywords": [
     "obsidian",
@@ -24,6 +25,7 @@
   "devDependencies": {
     "@types/node": "^24.0.0",
     "esbuild": "^0.27.0",
+    "obsidian": "^1.14.4",
     "typescript": "^5.9.0",
     "vitest": "^3.2.0"
   },
