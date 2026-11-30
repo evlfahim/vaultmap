@@ -6,13 +6,19 @@
   "main": "dist/core/index.js",
   "types": "dist/core/index.d.ts",
   "scripts": {
-    "build": "tsc",
+    "build": "tsc && cp -r src/server/static dist/server/static",
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "bundle": "esbuild src/core/index.ts --bundle --format=esm --outfile=dist/vaultmap-core.js"
+    "bundle": "esbuild src/core/index.ts --bundle --format=esm --outfile=dist/vaultmap-core.js",
+    "web": "npm run build && node dist/server/server.js"
   },
-  "keywords": ["obsidian", "vault", "graph", "notes"],
+  "keywords": [
+    "obsidian",
+    "vault",
+    "graph",
+    "notes"
+  ],
   "license": "MIT",
   "devDependencies": {
     "@types/node": "^24.0.0",

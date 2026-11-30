@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VaultMap</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header>
+  <h1>VaultMap</h1>
+  <form id="vault-form">
+    <input id="vault-path" type="text" placeholder="/path/to/vault" required>
+    <input id="threshold" type="number" value="30" min="1" title="Stale threshold (days)">
+    <button type="submit">Scan</button>
+  </form>
+</header>
+<main>
+  <section id="summary" class="cards"></section>
+  <section>
+    <h2>Clusters</h2>
+    <div id="clusters" class="grid"></div>
+  </section>
+  <section>
+    <h2>Actions</h2>
+    <ul id="actions"></ul>
+  </section>
+  <section>
+    <h2>Orphans &amp; Dead Links &amp; Stale</h2>
+    <div id="details"></div>
+  </section>
+</main>
+<div id="toast"></div>
+<script src="/app.js"></script>
+</body>
+</html>

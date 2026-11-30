@@ -14,3 +14,6 @@ export * from "./cluster.js";
 export * from "./staleness.js";
 export * from "./tidy.js";
 export * from "./report.js";
+
+export * from "./analyze.js";
+export * from "./apply.js";
