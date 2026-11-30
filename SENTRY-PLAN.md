@@ -38,3 +38,7 @@ Core logic lives in a framework-free TypeScript package (vaultmap-core) with no 
 - [x] 10. Write Obsidian plugin wrapper: package vaultmap-core, add manifest.json and main.ts that calls core and renders sidebar (test with fixture vault)
 - [x] 11. Add end-to-end test: fixture vault -> scan -> report -> suggestions, assert counts
 - [x] 12. Write README: how to run web UI, CLI, and how to build/install the Obsidian plugin
+- [ ] 13. Fix `npm run bundle` by adding --platform=node (and node builtins) to the esbuild invocation
+- [ ] 14. Add friendly error handling: clean message + exit code for CLI on missing vault, 400/404 with friendly body for /api/report, and a graceful EADDRINUSE message on listen
+- [ ] 15. Validate the /api/apply suggestion body and return a clear 400 for malformed actions
+- [ ] 16. Make cluster labels unique per component (e.g. folder + index/id) so same-folder clusters are distinguishable
