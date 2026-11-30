@@ -10,7 +10,7 @@
     "test": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "bundle": "esbuild src/core/index.ts --bundle --format=esm --outfile=dist/vaultmap-core.js",
+    "bundle": "esbuild src/core/index.ts --bundle --platform=node --format=esm --outfile=dist/vaultmap-core.js",
     "web": "npm run build && node dist/server/server.js",
     "cli": "node dist/cli/cli.js",
     "plugin:build": "esbuild plugin/main.ts --bundle --platform=node --format=cjs --external:obsidian --outfile=plugin/main.js && mkdir -p dist/plugin && cp plugin/manifest.json plugin/styles.css plugin/main.js dist/plugin/"
