@@ -1,8 +1,22 @@
 # VaultMap
 
-Local-first vault map: clusters notes, surfaces orphans and stale links, and turns the graph into one-click tidy actions instead of a passive picture.
+A local-first vault map that clusters notes, surfaces orphans and stale links, and turns the graph into one-click tidy actions instead of a passive picture.
+
+![VaultMap desktop screenshot](docs/screenshots/desktop.png)
+
+![VaultMap mobile screenshot](docs/screenshots/mobile.png)
 
 No accounts, no network — pure local files.
+
+## Why VaultMap?
+
+| Tool | What it does | Where it falls short |
+| --- | --- | --- |
+| Obsidian graph view | Shows the link graph | Passive — no actions, no orphans/staleness, no tidy suggestions |
+| Dataview-style trackers | Query notes with data | Data-heavy, no structure analysis |
+| notesmd-cli | Terminal CRUD for notes | No structure analysis at all |
+| Spaced-repetition plugins | Review-focused | Not structure-focused |
+| **VaultMap** | Clusters notes, finds orphans/dead links/stale notes, suggests one-click tidies | — |
 
 ## Features
 
@@ -70,7 +84,7 @@ Install:
 2. In Obsidian, enable **VaultMap** under Settings → Community plugins.
 3. Use the ribbon icon or the command palette ("VaultMap: Open vault map") to open the sidebar view, which shows the summary, ranked suggestions, orphans, dead links and stale notes for the current vault.
 
-## Development
+## Tests
 
 ```sh
 npm test            # vitest suite (fixture vault in test/fixtures/vault)
