@@ -11,3 +11,4 @@ export function createCore(): VaultMapCore {
 export * from "./scanner.js";
 export * from "./graph.js";
 export * from "./cluster.js";
+export * from "./staleness.js";
